@@ -15,10 +15,16 @@ def create_categoria_route(nombre: str):
     Llama a la lógica de negocio (CRUD) para crear una categoría.
     """
     return crud.create_categoria_db(nombre)
-# agregar esto despues del primer commit
-""" @app.get("/productos")
+
+
+#GET productos
+
+@app.get("/productos")
 def get_all_productos_route():
-    return crud.get_productos() """
+    return crud.get_productos()
+
+
+
 
 @app.post("/productos")
 def create_producto_route(nombre: str, categoria_id: int):
@@ -30,4 +36,30 @@ def create_producto_route(nombre: str, categoria_id: int):
     if "error" in producto:
         raise HTTPException(status_code=404, detail=producto["error"])
         
+    return producto
+
+
+
+
+
+#UPDATE producto
+
+@app.put("/productos")
+def update_producto_route(id: int, nombre: str):
+    producto = crud.update_producto_db(id, nombre)
+
+    if "error" in producto:
+        raise HTTPException(status_code=404, detail=producto["error"])
+
+    return producto
+
+
+#DELETE producto
+@app.delete("/productos/{id}")
+def delete_producto_route(id: int):
+    producto = crud.delete_producto_db(id)
+
+    if "error" in producto:
+        raise HTTPException(status_code=404, detail=producto["error"])
+
     return producto

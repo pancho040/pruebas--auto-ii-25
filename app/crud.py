@@ -19,8 +19,13 @@ def _save_db(db_data: Dict[str, Any]):
 def get_categorias() -> List[dict]:
     return _load_db().get("categorias", [])
 
+
+
+
 def get_productos() -> List[dict]:
     return _load_db().get("productos", [])
+
+
 
 def create_categoria_db(nombre: str) -> dict:
     """
@@ -53,3 +58,31 @@ def create_producto_db(nombre: str, categoria_id: int) -> dict:
     db['productos'].append(new_producto)
     _save_db(db)
     return new_producto
+
+
+
+
+#UPDATE producto
+def update_producto_db(id: int, nombre: str) -> dict:
+    db = _load_db()
+
+    for prod in db["productos"]:
+        if prod["id"] == id:
+            prod["nombre"] = nombre
+            _save_db(db)
+            return prod
+
+    return {"error": "Producto no encontrado"}
+
+
+#DELETE producto
+def delete_producto_db(id: int) -> dict:
+    db = _load_db()
+
+    for prod in db["productos"]:
+        if prod["id"] == id:
+            db["productos"].remove(prod)
+            _save_db(db)
+            return {"msg": "Producto eliminado"}
+
+    return {"error": "Producto no encontrado"}

@@ -9,7 +9,7 @@ source venv/bin/activate  # En Linux/macOS
 # 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 4. visualizar en web 
+# 4. visualizar en web
 uvicorn app.main:app --reload --port 8005
 
 # 5. iniciar pruebas
