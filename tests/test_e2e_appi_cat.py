@@ -35,3 +35,5 @@ def test_e2e_full_categoria_lifecycle():
     print (json.dumps(lista_final, indent=4))
     print (f"Numero de categorias : {len(lista_final)}")
     
+    assert len(lista_final) == initial_count + 1
+    assert any(c['nombre'] == cat_nombre for c in lista_final)
